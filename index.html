@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Standards Alignment - The Island Ecosystem Challenge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            height: 1600px;
+            overflow-y: auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #1a5226 0%, #27ae60 100%);
+            color: white;
+            padding: 40px 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        .header .lesson-info {
+            font-size: 0.95em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        .content {
+            padding: 30px;
+        }
+        .intro {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #27ae60;
+            margin-bottom: 30px;
+        }
+        .standards-selector {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .standards-selector label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1a5226;
+            font-size: 1.1em;
+        }
+        .standards-selector select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #27ae60;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .standards-selector select:hover {
+            border-color: #1a5226;
+        }
+        .standards-selector select:focus {
+            outline: none;
+            border-color: #1a5226;
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.15);
+        }
+        .standards-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .standards-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .standard-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #27ae60;
+        }
+        .standard-section h2 {
+            color: #1a5226;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .standard-section h3 {
+            color: #27ae60;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .standard-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #2e7d32;
+        }
+        .standard-code {
+            font-weight: 600;
+            color: #2e7d32;
+            font-family: 'Courier New', monospace;
+        }
+        .standard-description {
+            margin-top: 8px;
+            color: #555;
+        }
+        .alignment-note {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        .lesson-mapping {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .lesson-mapping strong {
+            color: #2e7d32;
+        }
+        ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .print-button:hover {
+            background: #1a5226;
+        }
+        @media print {
+            .print-button, .standards-selector {
+                display: none;
+            }
+            .standards-content {
+                display: block !important;
+            }
+            .container { height: auto; overflow: visible; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>State Standards Alignment</h1>
+            <div class="subtitle">The Island Ecosystem Challenge</div>
+            <div class="lesson-info">Biology Chapters 8, 16, 17, 18 — Capstone Simulation Activity</div>
+        </div>
+
+        <button class="print-button" onclick="window.print()">🖨️ Print Standards</button>
+
+        <div class="content">
+            <div class="intro">
+                <p><strong>The Island Ecosystem Challenge</strong> is a capstone simulation in which students design a probability-based computational model, manage a Pacific island ecosystem across 10 simulated decades, and analyze the relationships among human population sustainability, natural resource management, and biodiversity. Students assign ecological events to dice outcomes, creating a stochastic simulation they run, record, and evaluate — then optionally build an analog tabletop version. The activity synthesizes concepts from population ecology, community ecology, ecosystem processes, and natural selection while developing skills in computational modeling, probability reasoning, data analysis, and collaborative decision-making.</p>
+            </div>
+
+            <div class="standards-selector">
+                <label for="standards-select">Select Standards Framework:</label>
+                <select id="standards-select" onchange="showStandards(this.value)">
+                    <option value="">-- Choose State Standards --</option>
+                    <optgroup label="National Frameworks">
+                        <option value="ngss">Next Generation Science Standards (NGSS)</option>
+                        <option value="ccss">Common Core State Standards (Math &amp; ELA)</option>
+                    </optgroup>
+                    <optgroup label="State Standards">
+                        <option value="texas">Texas (TEKS)</option>
+                        <option value="california">California (CA NGSS / CCSS)</option>
+                        <option value="florida">Florida (B.E.S.T. / NGSSS)</option>
+                        <option value="newyork">New York</option>
+                        <option value="georgia">Georgia</option>
+                        <option value="northcarolina">North Carolina</option>
+                        <option value="ohio">Ohio</option>
+                        <option value="illinois">Illinois</option>
+                        <option value="pennsylvania">Pennsylvania</option>
+                        <option value="virginia">Virginia (SOL)</option>
+                        <option value="michigan">Michigan</option>
+                        <option value="washington">Washington</option>
+                        <option value="mississippi">Mississippi</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- NGSS -->
+            <!-- ============================================================ -->
+            <div id="ngss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Next Generation Science Standards (NGSS)</h2>
+
+                    <div class="alignment-note">
+                        The Island Ecosystem Challenge was designed to directly address NGSS Performance Expectations in Earth and Space Sciences (ESS3) and Engineering Design (ETS1), with strong three-dimensional engagement across science and engineering practices, disciplinary core ideas, and crosscutting concepts. NGSS has been adopted or adapted by approximately 20 states and the District of Columbia.
+                    </div>
+
+                    <h3>Primary Performance Expectation</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS-ESS3-3</div>
+                        <div class="standard-description">Create a computational simulation to illustrate the relationships among the management of natural resources, the sustainability of human populations, and biodiversity.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students design a probability model by assigning ecological events (storms, droughts, invasive species, ecotourism, etc.) to dice totals 2–12, creating the rules that drive the computational simulation. Different teams author different models, run them, and compare outcomes — directly satisfying the "create a computational simulation" verb. The simulation tracks freshwater (natural resource), population and food security (human sustainability), and native species count and ecosystem health (biodiversity) as coupled, interacting variables across 10 simulated decades.</div>
+                    </div>
+
+                    <h3>Supporting Performance Expectations</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS-ESS3-4</div>
+                        <div class="standard-description">Evaluate or refine a technological solution that reduces impacts of human activities on natural systems.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students evaluate management actions (protected reserves, invasive species control, water conservation programs, land restoration) as technological solutions that reduce human impacts on the island ecosystem. Each action involves tradeoffs — creating a reserve protects biodiversity but reduces food production capacity. Students refine their strategies across decades based on observed outcomes.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS-ESS3-6</div>
+                        <div class="standard-description">Use a computational representation to illustrate the relationships among Earth systems and how those relationships are being modified due to human activity.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The simulation models interactions among the geosphere (soil types, slope stability via hex tiles), hydrosphere (freshwater aquifer recharge and depletion), and biosphere (native species, forest cover, ecosystem services). Human management decisions modify these relationships — clearing forest for farmland alters the water cycle, urbanization increases water demand, and invasive species introductions cascade through the food web.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS-ETS1-2</div>
+                        <div class="standard-description">Design a solution to a complex real-world problem by breaking it down into smaller, more manageable problems that can be solved through engineering.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students decompose "sustain an island for 100 years" into discrete sub-problems: water management, food production, biodiversity conservation, and invasive species control. Each management action addresses one sub-problem, and students must determine which sub-problems to prioritize each decade based on current system states.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS-ETS1-3</div>
+                        <div class="standard-description">Evaluate a solution to a complex real-world problem based on prioritized criteria and trade-offs that account for a range of constraints.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Every management action involves explicit tradeoffs. Clearing forest increases food security but reduces biodiversity and water recharge. Creating reserves protects biodiversity but reduces food capacity. Students must prioritize criteria (feed people vs. protect species vs. conserve water) under the constraint of only two actions per decade.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS-ETS1-4</div>
+                        <div class="standard-description">Use a computer simulation to model the impact of proposed solutions to a complex real-world problem with numerous criteria and constraints on interactions within and between systems.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The digital simulation models six interacting criteria (freshwater, food security, biodiversity, ecosystem health, population, native species count) with constraints (only 2 actions per decade, aquifer depletion is nearly irreversible, invasive species require sustained management). Students observe how proposed management solutions propagate across system boundaries — adding drainage affects habitat, clearing forest affects water cycling.</div>
+                    </div>
+
+                    <h3>Science and Engineering Practices</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SEP: Using Mathematics and Computational Thinking</div>
+                        <div class="standard-description">Use mathematical, computational, and/or algorithmic representations of phenomena or design solutions to describe and/or support claims and/or explanations.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students design the probability model (assigning events to dice totals based on two-dice probability distribution), run the computational simulation, collect quantitative data across 10 decades, and use trend data to support claims about which management strategies are most effective. The probability table itself teaches that P(7) = 16.7% while P(2) = 2.8% — whatever students assign to common rolls dominates their simulation outcomes.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SEP: Developing and Using Models</div>
+                        <div class="standard-description">Develop, revise, and/or use a model based on evidence to illustrate and/or predict the relationships between systems or between components of a system.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The probability table IS the model students create. They develop it by assigning events to dice totals, use it by running the simulation, evaluate it by analyzing whether outcomes were realistic, and revise it by redesigning for a second run or for the analog version. The model predicts relationships between coupled ecological systems.</div>
+                    </div>
+
+                    <h3>Crosscutting Concepts</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCC: Systems and System Models</div>
+                        <div class="standard-description">Models (e.g., physical, mathematical, computer models) can be used to simulate systems and interactions — including energy, matter, and information flows — within and between systems at different scales.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The simulation is an explicit system model with coupled variables. Students discover feedback loops (losing forest → less water → farmland degrades → must clear more forest), tipping points (biodiversity + ecosystem health both below 25% → ecosystem services collapse), and emergent behavior that wasn't predictable from individual rules alone.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCC: Cause and Effect</div>
+                        <div class="standard-description">Cause and effect relationships can be suggested and predicted for complex natural and human designed systems by examining what is known about smaller scale mechanisms within the system.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The simulation demonstrates probabilistic causation — the same management strategy produces different outcomes across runs due to dice randomness. Students learn that in complex ecological systems, causation is stochastic: you can predict probable outcomes but not certain ones. Good management reduces vulnerability to bad luck but cannot eliminate risk.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCC: Stability and Change</div>
+                        <div class="standard-description">Much of science deals with constructing explanations of how things change and how they remain stable.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students observe that some management strategies create stable equilibria (balanced resource use, sustained biodiversity) while others lead to cascading collapse (overexploitation triggering positive feedback loops). The tipping point mechanic demonstrates that systems can appear stable until a threshold is crossed, after which change becomes rapid and irreversible.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- CCSS -->
+            <!-- ============================================================ -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards (Mathematics &amp; ELA)</h2>
+
+                    <div class="alignment-note">
+                        While the Island Ecosystem Challenge is primarily a science activity, it engages significant mathematical reasoning (probability, data analysis) and ELA skills (collaborative discussion, evidence-based writing). Common Core standards have been adopted by approximately 41 states.
+                    </div>
+
+                    <h3>Mathematics — Statistics and Probability</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.MATH.CONTENT.HSS.MD.B.6</div>
+                        <div class="standard-description">Use probabilities to make fair decisions (e.g., drawing by lots, using a random number generator).</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students assign ecological events to dice totals based on the two-dice probability distribution, making deliberate decisions about which outcomes should be common (P=16.7% for total of 7) versus rare (P=2.8% for 2 or 12). They evaluate whether their probability assignments produced realistic ecological outcomes and compare with other teams' models.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.MATH.CONTENT.HSS.MD.B.7</div>
+                        <div class="standard-description">Analyze decisions and strategies using probability concepts (e.g., product testing, medical testing, pulling a hockey goalie at the end of a game).</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students analyze their management strategies using probability reasoning: "I assigned invasive species to dice total 5 (11.1% probability), so over 10 decades, I should expect it to trigger approximately once. Was that realistic?" Post-simulation analysis in Section M directly asks students to evaluate whether their probability assignments produced plausible ecosystem dynamics.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.MATH.CONTENT.HSS.IC.B.6</div>
+                        <div class="standard-description">Evaluate reports based on data.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students collect decade-by-decade data (freshwater, food security, biodiversity, ecosystem health, species count), interpret trend graphs generated by the simulation, and evaluate outcomes against their model predictions. Cross-team comparisons require evaluating other teams' data reports against different probability models.</div>
+                    </div>
+
+                    <h3>Mathematics — Mathematical Practices</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.MATH.PRACTICE.MP2</div>
+                        <div class="standard-description">Reason abstractly and quantitatively.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students move between abstract probability reasoning (assigning events to dice totals based on probability distributions) and quantitative ecological data (tracking percentage-based indices across decades). The probability table requires abstract reasoning about distributions; the dashboard requires quantitative interpretation of changing values.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.MATH.PRACTICE.MP3</div>
+                        <div class="standard-description">Construct viable arguments and critique the reasoning of others.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Team-based decision-making requires students to argue for management strategies ("We should protect the forest because our water is at 32%") and critique teammates' reasoning. Cross-team comparison asks students to evaluate other teams' probability models and explain why different designs produced different outcomes.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.MATH.PRACTICE.MP4</div>
+                        <div class="standard-description">Model with mathematics.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The entire activity IS mathematical modeling — students create a probability model (the dice rule table), run it through a computational simulation, evaluate whether the model produced realistic results, and identify how model design shaped model predictions. The optional analog version asks students to rebuild the mathematical model from scratch.</div>
+                    </div>
+
+                    <h3>ELA — Speaking and Listening</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners on grades 9–10 topics, texts, and issues, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Teams of 3–4 students collaborate on probability model design, management strategy, and post-simulation analysis. Every decade requires group discussion about which two actions to take, building on teammates' reasoning about resource priorities and tradeoffs.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.1.B</div>
+                        <div class="standard-description">Work with peers to set rules for collegial discussions and decision-making, clear goals and deadlines, and individual roles as needed.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Team simulation management requires role assignment (operator, recorder, strategist, event tracker), collaborative decision-making under time pressure (2 actions per decade), and goal-setting for island management strategy.</div>
+                    </div>
+
+                    <h3>ELA — Writing</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.9-10.1</div>
+                        <div class="standard-description">Write arguments to support claims in an analysis of substantive topics or texts, using valid reasoning and relevant and sufficient evidence.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Analysis questions (Sections J–M) require students to make claims about ecological dynamics ("Ecosystem collapse occurred because biodiversity dropped below the tipping point"), support them with simulation data, and connect to textbook concepts. The reflection question (Q15) asks students to evaluate a developer's proposal using evidence from their simulation experience.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- TEXAS -->
+            <!-- ============================================================ -->
+            <div id="texas" class="standards-content">
+                <div class="standard-section">
+                    <h2>Texas Essential Knowledge and Skills (TEKS)</h2>
+
+                    <div class="alignment-note">
+                        Texas does not use NGSS but maintains its own science standards (TEKS). The Island Ecosystem Challenge aligns with multiple Biology, Environmental Systems, and Aquatic Science TEKS through its treatment of population ecology, ecosystem dynamics, resource management, and computational modeling. Texas represents approximately 11% of U.S. public school students.
+                    </div>
+
+                    <h3>Biology</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">§112.34.c.12.A</div>
+                        <div class="standard-description">Interpret relationships, including predation, parasitism, commensalism, mutualism, and competition, among organisms.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The invasive species mechanic models predation and interspecific competition — when the brown tree snake arrives, it preys on native bird species, driving local extinctions that cascade through the food web. Students observe how a single predator-prey disruption triggers competition for remaining resources across the entire island ecosystem.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">§112.34.c.12.C</div>
+                        <div class="standard-description">Analyze the flow of matter and energy through trophic levels using various models, including food chains, food webs, and ecological pyramids.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The simulation models energy and matter flow through ecosystem services — forest tiles provide primary productivity supporting the food web; removing forest reduces energy available to all trophic levels; biodiversity loss below a threshold causes ecosystem service collapse (pollination, pest control, nutrient cycling), which crashes food production. The Guam case study in Section A illustrates this trophic cascade explicitly.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">§112.34.c.11.B</div>
+                        <div class="standard-description">Investigate and analyze how organisms, populations, and communities respond to external factors.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students observe how the island ecosystem responds to external factors (storms, droughts, invasive species) and internal pressures (population growth, resource depletion). The dice-driven event system models stochastic external factors while management decisions model deliberate internal responses. Analysis questions ask students to identify which external factors most affected their island.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">§112.34.c.11.D</div>
+                        <div class="standard-description">Describe how ecosystems change as a result of natural processes and human activity.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Each decade demonstrates ecosystem change from both natural processes (dice-driven storms, droughts, coral recovery) and human activity (clearing forest, urbanization, conservation programs). The hex map visually shows land-type transformations across decades. Analysis Section L asks students to identify tipping points where change became irreversible.</div>
+                    </div>
+
+                    <h3>Environmental Systems</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">§112.38.c.8.A</div>
+                        <div class="standard-description">Analyze and describe the effects of overpopulation, poverty, and various human activities on the physical and chemical cycles and processes of Earth.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Population growth drives increasing demand for food and water, forcing land-use conversion that disrupts the water cycle (reduced forest cover → reduced aquifer recharge) and nutrient cycling (farmland degradation from overuse). Students observe these effects quantitatively through the dashboard indicators and describe them in analysis Section L.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">§112.38.c.9.C</div>
+                        <div class="standard-description">Analyze and evaluate the economic significance and interdependence of resources within the environmental system.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The simulation explicitly models resource interdependence — freshwater depends on forest cover, food depends on farmland AND water AND ecosystem services, biodiversity depends on habitat AND invasive species management. The ecotourism event demonstrates economic value of conservation. Students evaluate these interdependencies throughout gameplay and in analysis questions.</div>
+                    </div>
+
+                    <h3>Mathematics — Statistics and Probability</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">§111.48.c.4.C</div>
+                        <div class="standard-description">Determine probabilities based on area to solve contextual problems.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students work with the two-dice probability distribution, understanding that dice total 7 has a 16.7% probability (6/36 outcomes) while 2 and 12 each have 2.8% (1/36). They use these probabilities to make design decisions about their ecological model and evaluate post-simulation whether their probability assignments produced realistic outcomes.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- CALIFORNIA -->
+            <!-- ============================================================ -->
+            <div id="california" class="standards-content">
+                <div class="standard-section">
+                    <h2>California Next Generation Science Standards (CA NGSS)</h2>
+
+                    <div class="alignment-note">
+                        California adopted the NGSS framework with California-specific additions (CA NGSS). The Island Ecosystem Challenge directly addresses California's Earth and Space Science and Engineering performance expectations. California represents approximately 12% of U.S. public school students.
+                    </div>
+
+                    <h3>Earth and Space Science — Earth and Human Activity</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS-ESS3-3 (CA)</div>
+                        <div class="standard-description">Create a computational simulation to illustrate the relationships among the management of natural resources, the sustainability of human populations, and biodiversity.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students design the probability model driving the simulation, creating the rules that determine which ecological events occur at which frequencies. The simulation tracks natural resources (freshwater), human sustainability (population, food security), and biodiversity (native species, ecosystem health) as coupled variables. Students run the simulation, collect quantitative data, and evaluate their model's realism.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS-ESS3-4 (CA)</div>
+                        <div class="standard-description">Evaluate or refine a technological solution that reduces impacts of human activities on natural systems.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Management actions (conservation reserves, invasive species control, water conservation, land restoration) are technological solutions that reduce human impacts. Students evaluate each solution's effectiveness by observing how it modifies dashboard indicators and refine their approach across decades.</div>
+                    </div>
+
+                    <h3>Life Science — Ecosystems</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS-LS2-2 (CA)</div>
+                        <div class="standard-description">Use mathematical representations to support and revise explanations based on evidence about factors affecting biodiversity and populations in ecosystems of different scales.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students use quantitative simulation data (percentage-based indices, species counts, trend graphs) to explain how management decisions and stochastic events affected biodiversity and population. Cross-team comparisons with different probability models provide evidence for revising explanations about which factors most strongly influence island ecosystem outcomes.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS-LS2-7 (CA)</div>
+                        <div class="standard-description">Design, evaluate, and refine a solution for reducing the impacts of human activities on the environment and biodiversity.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students design management strategies (combination of actions across decades), evaluate them based on simulation outcomes, and refine by running again with modified approaches. The optional analog simulation (Section N) extends this to designing an entirely new solution framework from scratch.</div>
+                    </div>
+
+                    <h3>CA-Specific Environmental Principle</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">EP&amp;C III</div>
+                        <div class="standard-description">Natural systems proceed through cycles and processes that are required for their functioning.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The simulation models the water cycle (forest cover → precipitation capture → aquifer recharge), nutrient cycling (ecosystem health depending on biodiversity-driven decomposition and soil fertility), and energy flow (primary productivity from forest tiles supporting the food web). Disrupting any cycle cascades through the system.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- FLORIDA -->
+            <!-- ============================================================ -->
+            <div id="florida" class="standards-content">
+                <div class="standard-section">
+                    <h2>Florida B.E.S.T. Standards / Next Generation Sunshine State Standards (Science)</h2>
+
+                    <div class="alignment-note">
+                        Florida uses its own science standards rather than NGSS. The Island Ecosystem Challenge aligns with Florida's Biology and Earth/Space Science benchmarks for interdependence, biodiversity, and human impacts. Florida represents approximately 6% of U.S. public school students.
+                    </div>
+
+                    <h3>Biology — Interdependence</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SC.912.L.17.8</div>
+                        <div class="standard-description">Recognize the consequences of the losses of biodiversity due to catastrophic events, climate changes, human activity, and the introduction of invasive, non-native species.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The simulation models biodiversity loss from all four causes: catastrophic events (storms degrading farmland), climate-driven changes (drought reducing freshwater), human activity (clearing forest, urbanization), and invasive species (brown tree snake arriving and cascading through the food web). Students observe quantitatively how each species extinction reduces ecosystem services, leading to cascading consequences.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SC.912.L.17.5</div>
+                        <div class="standard-description">Analyze how population size is determined by births, deaths, immigration, emigration, and limiting factors that include available food, water, shelter, and space.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Island population grows automatically each decade based on growth rate, but is limited by food security and freshwater availability. When food drops below 20%, population declines. Students observe logistic growth patterns constrained by carrying capacity — the island cannot support unlimited population regardless of management strategy.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SC.912.L.17.16</div>
+                        <div class="standard-description">Discuss the large-scale environmental impacts resulting from human activity, including waste spills, oil spills, runoff, greenhouse gases, ozone depletion, and surface and groundwater pollution.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students observe how human management decisions create large-scale environmental impacts: clearing forest degrades watershed function, urbanization depletes groundwater, overfarming leads to soil degradation. The freshwater mechanic specifically models groundwater depletion as a nearly irreversible impact, connecting to real-world aquifer depletion concerns.</div>
+                    </div>
+
+                    <h3>Earth/Space Science</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SC.912.E.6.6</div>
+                        <div class="standard-description">Analyze past, present, and potential future consequences of human activities upon the global environment.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The 10-decade simulation spans past (2020s baseline) through future (2110s outcomes), allowing students to trace how present management decisions compound into future consequences. Analysis questions explicitly ask students to evaluate long-term consequences and identify tipping points where short-term decisions created irreversible long-term damage.</div>
+                    </div>
+
+                    <h3>Mathematics — B.E.S.T. Standards</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MA.912.DP.4.1</div>
+                        <div class="standard-description">Interpret and analyze data distributions and summary statistics in real-world contexts.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students work with the two-dice probability distribution (a discrete, non-uniform distribution), assign events based on probability reasoning, and analyze simulation output data across decades. The trend history chart provides a visual data distribution that students interpret in context of their ecological outcomes.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- NEW YORK -->
+            <!-- ============================================================ -->
+            <div id="newyork" class="standards-content">
+                <div class="standard-section">
+                    <h2>New York State Science Learning Standards</h2>
+
+                    <div class="alignment-note">
+                        New York adopted the NGSS framework as the New York State P–12 Science Learning Standards in 2016. The Island Ecosystem Challenge addresses performance expectations in Earth and Space Science, Life Science, and Engineering. New York represents approximately 6% of U.S. public school students.
+                    </div>
+
+                    <h3>Earth and Space Science — Earth and Human Activity</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS-ESS3-3</div>
+                        <div class="standard-description">Create a computational simulation to illustrate the relationships among the management of natural resources, the sustainability of human populations, and biodiversity.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students author the probability model driving the simulation, creating a computational tool that illustrates how natural resource management, population growth, and biodiversity interact. Different probability designs produce different ecosystem trajectories, demonstrating that model assumptions shape model predictions.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS-ESS3-4</div>
+                        <div class="standard-description">Evaluate or refine a technological solution that reduces impacts of human activities on natural systems.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students evaluate conservation reserves, invasive species management, water conservation, and land restoration as solutions, refining their approach based on decade-by-decade feedback from the simulation dashboard.</div>
+                    </div>
+
+                    <h3>Life Science — Ecosystems: Interactions, Energy, and Dynamics</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS-LS2-2</div>
+                        <div class="standard-description">Use mathematical representations to support and revise explanations based on evidence about factors affecting biodiversity and populations in ecosystems of different scales.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students use quantitative data (percentage-based indices, species counts, population figures) to explain which factors most affected their island's biodiversity and population. Comparing data across teams with different probability models provides evidence for revising explanations.</div>
+                    </div>
+
+                    <h3>New York State Computer Science &amp; Digital Fluency Standards</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">9-12.CT.8</div>
+                        <div class="standard-description">Develop a program that effectively uses control structures in order to create a computer program that addresses a real-world problem.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> While students don't write code, they design the control logic of the simulation by assigning conditional outcomes to probabilistic triggers (if dice total = X, then event Y occurs). The optional analog simulation extends this by requiring students to define their own control structures for a tabletop game.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- GEORGIA -->
+            <!-- ============================================================ -->
+            <div id="georgia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Georgia Standards of Excellence — Science</h2>
+
+                    <div class="alignment-note">
+                        Georgia adopted its own standards influenced by but distinct from NGSS. The Island Ecosystem Challenge aligns with Georgia's Biology and Environmental Science standards for ecology, biodiversity, and human impacts. Georgia represents approximately 4% of U.S. public school students.
+                    </div>
+
+                    <h3>Biology</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SB4.a</div>
+                        <div class="standard-description">Evaluate the role of natural selection in the development of the theory of evolution.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The Australian rabbit/myxoma virus case study (referenced in analysis Section K, Q6) demonstrates natural selection in action — virus-resistant rabbits survive and reproduce, making the virus less effective over time. This explains why the simulation's invasive species management must be repeated: populations evolve resistance to control measures through natural selection.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SB4.e</div>
+                        <div class="standard-description">Relate natural selection to changes in organisms and to the role of the environment on those changes.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The invasive species mechanic demonstrates how environmental changes (introduction of a novel predator) drive rapid population changes in native species. Students observe that species unable to adapt (those eliminated by the predator) go extinct, while the invasive species itself thrives due to the absence of natural enemies — a direct application of natural selection principles.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SB5.e</div>
+                        <div class="standard-description">Describe the relationship between the distribution of organisms and the resources and environmental conditions that exist.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The hex-grid island explicitly shows the relationship between organism distribution and environmental conditions — forest tiles support high biodiversity, urban tiles support none, coastal tiles provide unique resources. Students manipulate this distribution through management decisions and observe how resource availability constrains which organisms can persist.</div>
+                    </div>
+
+                    <h3>Environmental Science</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SEV4.a</div>
+                        <div class="standard-description">Explain the effects of human population growth on the environment.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Population grows automatically each decade, creating increasing pressure on freshwater (aquifer depletion), food (requiring farmland expansion), and habitat (forcing land conversion from forest). Students observe quantitatively how population growth compounds environmental degradation even without catastrophic events.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SEV5.b</div>
+                        <div class="standard-description">Describe the effects of human activities, such as urbanization, deforestation, desertification, erosion, and agriculture, on the environment and biodiversity.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The simulation's management actions directly model urbanization (Build Urban Area), deforestation (Clear Forest → Farmland), desertification/erosion (degraded land mechanic), and agriculture (farmland tiles). Students observe biodiversity declining as these activities intensify and can track the quantitative relationship between land use change and species loss.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- NORTH CAROLINA -->
+            <!-- ============================================================ -->
+            <div id="northcarolina" class="standards-content">
+                <div class="standard-section">
+                    <h2>North Carolina Essential Standards — Science</h2>
+
+                    <div class="alignment-note">
+                        North Carolina maintains its own science standards. The Island Ecosystem Challenge aligns with NC Biology and Earth/Environmental Science standards for ecosystems, populations, and human impacts. North Carolina represents approximately 3% of U.S. public school students.
+                    </div>
+
+                    <h3>Biology</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">Bio.2.2.2</div>
+                        <div class="standard-description">Infer how human activities (including population growth, pollution, deforestation, and the introduction of nonnative species) impact ecosystems.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students directly manipulate population growth (automatic each decade), pollution/degradation (farmland collapse from overuse), deforestation (Clear Forest action), and nonnative species (invasive species events). Each human activity produces measurable impacts on the simulation's four tracked ecosystem variables, allowing students to infer cause-and-effect relationships from quantitative data.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">Bio.2.2.1</div>
+                        <div class="standard-description">Infer how human activities may affect the cycling of matter and the flow of energy through ecosystems.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Clearing forest disrupts the water cycle (reduced aquifer recharge), nutrient cycling (soil degradation), and energy flow (reduced primary productivity). The ecosystem health index quantifies how these disruptions cascade through the system. Students observe that matter cycling (water) and energy flow (food production from primary productivity) both degrade as human activities intensify.</div>
+                    </div>
+
+                    <h3>Earth/Environmental Science</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">EEn.2.8.3</div>
+                        <div class="standard-description">Explain the relationship between the physical properties of the atmosphere and precipitation, weather patterns, and climate.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The simulation models how forest cover affects precipitation capture and aquifer recharge — islands with higher forest cover receive greater benefit from "Good Rainfall" events, while deforested islands experience more severe droughts. This connects atmospheric processes to terrestrial water availability through the ecological mechanism of forest canopy interception.</div>
+                    </div>
+
+                    <h3>Mathematics</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">NC.M3.S-IC.6</div>
+                        <div class="standard-description">Evaluate reports based on data by considering the source, study design, conclusions, and context.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students evaluate their simulation outcomes by considering the source (their probability model design), study design (which events they assigned to which probabilities), conclusions (their island's final score and trajectory), and context (how their results compare to other teams with different model designs). This is a direct application of statistical evaluation to a computational modeling context.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- OHIO -->
+            <!-- ============================================================ -->
+            <div id="ohio" class="standards-content">
+                <div class="standard-section">
+                    <h2>Ohio's Learning Standards — Science</h2>
+
+                    <div class="alignment-note">
+                        Ohio revised its science standards in 2018 to incorporate elements of NGSS. The Island Ecosystem Challenge aligns with Ohio's Biology, Environmental Science, and Physical Geology standards. Ohio represents approximately 3.5% of U.S. public school students.
+                    </div>
+
+                    <h3>Biology — Heredity and Evolution</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">B.E.3</div>
+                        <div class="standard-description">Natural selection acts on the variation that exists in a population.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The Australian rabbit case study (analysis Section K, Q6) demonstrates natural selection acting on variation in virus resistance within the rabbit population. Students connect this to why the simulation's "Manage Invasive Species" action must be sustained — pest populations evolve resistance through natural selection, requiring ongoing management rather than one-time solutions.</div>
+                    </div>
+
+                    <h3>Biology — Ecology</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">ENV.ES.2</div>
+                        <div class="standard-description">Ecosystems are dynamic in nature; their characteristics fluctuate over time depending on changes in the environment and the population of various organisms.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The 10-decade simulation demonstrates ecosystem dynamism across multiple timescales — annual-scale fluctuations from dice events, decadal trends from management decisions, and long-term trajectories from feedback loops. Students observe that ecosystems are never static; even "calm decades" involve population growth and resource shifts that change ecosystem characteristics over time.</div>
+                    </div>
+
+                    <h3>Physical Geology / Environmental Science</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">ENV.GP.4</div>
+                        <div class="standard-description">Earth's resources — such as mineral, energy, freshwater, and biological — are limited and unevenly distributed.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The island's hex grid explicitly shows uneven resource distribution — coastal tiles, forest tiles, and farmland contribute different amounts to water, food, and biodiversity. Freshwater is the most constrained resource (aquifer recharge is slow), mirroring real-world groundwater limitations. Students discover that resource limits force tradeoffs rather than allowing simultaneous optimization of all needs.</div>
+                    </div>
+
+                    <h3>Mathematics</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">S.MD.6</div>
+                        <div class="standard-description">Use probabilities to make fair decisions.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students use the two-dice probability distribution to make informed decisions about their ecological model — assigning rare events to low-probability rolls and common events to high-probability rolls. Post-simulation evaluation asks whether their probability assignments produced "fair" (realistic) ecological dynamics.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- ILLINOIS -->
+            <!-- ============================================================ -->
+            <div id="illinois" class="standards-content">
+                <div class="standard-section">
+                    <h2>Illinois Learning Standards — Science</h2>
+
+                    <div class="alignment-note">
+                        Illinois adopted the NGSS framework in 2014. The Island Ecosystem Challenge addresses Illinois's Next Generation Science Standards performance expectations in Earth and Space Science, Life Science, and Engineering Design. Illinois represents approximately 4% of U.S. public school students.
+                    </div>
+
+                    <h3>Earth and Space Science</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS-ESS3-3</div>
+                        <div class="standard-description">Create a computational simulation to illustrate the relationships among the management of natural resources, the sustainability of human populations, and biodiversity.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students create the probability model that drives the simulation, assigning ecological events to dice outcomes. The simulation tracks resource management (freshwater), population sustainability (food security, population growth), and biodiversity (species count, ecosystem health) as interconnected variables that students observe across 10 decades.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS-LS2-7</div>
+                        <div class="standard-description">Design, evaluate, and refine a solution for reducing the impacts of human activities on the environment and biodiversity.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students design management strategies, evaluate them through simulation outcomes, and refine by running the simulation again with modified approaches. The analysis questions explicitly ask students to evaluate whether their solutions effectively reduced human impacts on the island ecosystem.</div>
+                    </div>
+
+                    <h3>Social Science — Inquiry Skills</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SS.IS.6.9-12</div>
+                        <div class="standard-description">Construct and evaluate explanations and arguments using multiple sources and relevant, verified information while acknowledging the strengths and limitations of the explanations.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Analysis sections require students to construct explanations for simulation outcomes using multiple data sources (dashboard values, trend graphs, event logs, species counts) while acknowledging that their probability model was a simplification with inherent limitations. Section M directly asks students to identify what their model left out.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- PENNSYLVANIA -->
+            <!-- ============================================================ -->
+            <div id="pennsylvania" class="standards-content">
+                <div class="standard-section">
+                    <h2>Pennsylvania Academic Standards — Science</h2>
+
+                    <div class="alignment-note">
+                        Pennsylvania maintains its own science standards. The Island Ecosystem Challenge aligns with PA standards for ecology, environmental science, and scientific inquiry. Pennsylvania represents approximately 3.5% of U.S. public school students.
+                    </div>
+
+                    <h3>Environment and Ecology</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">4.1.12.E</div>
+                        <div class="standard-description">Research solutions to problems caused by the introduction of a non-native species in an area.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The simulation's invasive species mechanic presents a non-native predator (brown tree snake) that students must address through the "Manage Invasive Species" action. Students discover that management must be sustained (skipping a decade allows the population to rebound), that early intervention is more effective than delayed response, and that the costs of invasive species management compete with other resource needs. The Guam case study provides real-world context.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">4.5.12.C</div>
+                        <div class="standard-description">Analyze how human activities may cause changes in an ecosystem.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Every management action directly demonstrates human-caused ecosystem change: deforestation reduces water recharge and biodiversity; urbanization increases water demand; conservation creates refugia; restoration reverses degradation. The simulation's quantitative tracking allows students to analyze the magnitude and direction of each change.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">4.5.12.D</div>
+                        <div class="standard-description">Explain how the concept of sustainable development addresses the needs of the present generation without compromising the ability of future generations to meet their needs.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The 10-decade structure forces students to balance present needs (food security now) against future capacity (maintaining forest cover for long-term water recharge). Teams that overexploit resources in early decades face collapse in later decades — a direct demonstration of unsustainable development compromising future generations' ability to meet their needs.</div>
+                    </div>
+
+                    <h3>Mathematics</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CC.2.4.HS.B.5</div>
+                        <div class="standard-description">Make inferences and justify conclusions based on sample surveys, experiments, and observational studies.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students make inferences about ecological dynamics based on their simulation "experiment" (running the model), justify conclusions using quantitative data (dashboard values, trend graphs), and compare observations across multiple runs and teams to evaluate whether conclusions are robust or artifacts of specific dice rolls.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- VIRGINIA -->
+            <!-- ============================================================ -->
+            <div id="virginia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Virginia Standards of Learning — Science</h2>
+
+                    <div class="alignment-note">
+                        Virginia maintains its own science Standards of Learning (SOL). The Island Ecosystem Challenge aligns with Virginia Biology and Earth Science SOLs for ecology, environmental interactions, and scientific investigation. Virginia represents approximately 2.5% of U.S. public school students.
+                    </div>
+
+                    <h3>Biology</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">BIO.8.c</div>
+                        <div class="standard-description">Investigate and understand dynamic equilibria within populations, communities, and ecosystems, including nutrient cycling, maintaining equilibrium, and energy flow.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The simulation explicitly models dynamic equilibrium — when resource extraction (population demand) matches resource renewal (forest-driven recharge), the system is in equilibrium. When extraction exceeds renewal, the system degrades. Students observe that equilibrium is not automatic; it requires active management of nutrient cycling (ecosystem health), energy flow (food production from primary productivity), and resource renewal (freshwater recharge from forest cover).</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">BIO.8.d</div>
+                        <div class="standard-description">Investigate and understand the effects of natural events and human activities on ecosystems.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The dice-driven event system models natural events (storms, droughts, good rainfall, volcanic enrichment), while management actions model human activities (deforestation, urbanization, conservation). Students observe and record the effects of both on the ecosystem's four tracked variables across 10 decades, then analyze which type of factor had greater impact.</div>
+                    </div>
+
+                    <h3>Earth Science</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">ES.11.d</div>
+                        <div class="standard-description">Predict the effects of resource usage and the sustainability of resources.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students make management decisions that constitute predictions about resource sustainability: "If I clear this forest for farmland, I predict food will increase enough to offset the water loss." The simulation provides immediate feedback on whether those predictions were correct. Analysis questions ask students to evaluate the sustainability of their resource usage patterns.</div>
+                    </div>
+
+                    <h3>Mathematics</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">AFDA.7</div>
+                        <div class="standard-description">The student will analyze the normal distribution and apply its properties.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The two-dice probability distribution (a discrete triangular distribution peaking at 7) provides a concrete, hands-on example of a non-uniform probability distribution. Students analyze its properties (central tendency, spread, symmetry) and apply their understanding by assigning events strategically based on probability reasoning.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- MICHIGAN -->
+            <!-- ============================================================ -->
+            <div id="michigan" class="standards-content">
+                <div class="standard-section">
+                    <h2>Michigan Science Standards</h2>
+
+                    <div class="alignment-note">
+                        Michigan adopted the NGSS framework as the Michigan Science Standards in 2015. The Island Ecosystem Challenge addresses Michigan's performance expectations in Earth and Space Science, Life Science, and Engineering. Michigan represents approximately 3% of U.S. public school students.
+                    </div>
+
+                    <h3>Earth and Space Science</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS-ESS3-3</div>
+                        <div class="standard-description">Create a computational simulation to illustrate the relationships among the management of natural resources, the sustainability of human populations, and biodiversity.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students author the probability model, create the simulation rules, run the model, collect quantitative data, and evaluate outcomes. The full "create" cycle — from model design through evaluation — directly satisfies this performance expectation.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS-ESS3-6</div>
+                        <div class="standard-description">Use a computational representation to illustrate the relationships among Earth systems and how those relationships are being modified due to human activity.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> The simulation represents relationships among the geosphere (soil/land types), hydrosphere (freshwater), and biosphere (native species, ecosystem services). Human management decisions modify these relationships decade by decade, with quantitative tracking of how each modification propagates across systems.</div>
+                    </div>
+
+                    <h3>Life Science</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS-LS2-2</div>
+                        <div class="standard-description">Use mathematical representations to support and revise explanations based on evidence about factors affecting biodiversity and populations in ecosystems of different scales.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students use simulation data (percentage indices, species counts, trend graphs) to support explanations of what affected their island's biodiversity and population. Cross-team comparisons provide evidence for revising initial explanations when different probability models produced unexpected results.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- WASHINGTON -->
+            <!-- ============================================================ -->
+            <div id="washington" class="standards-content">
+                <div class="standard-section">
+                    <h2>Washington State Science Learning Standards</h2>
+
+                    <div class="alignment-note">
+                        Washington adopted the NGSS framework. The Island Ecosystem Challenge addresses Washington's performance expectations in Earth and Space Science, Life Science, and Engineering Design. Washington represents approximately 2% of U.S. public school students.
+                    </div>
+
+                    <h3>Earth and Space Science</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS-ESS3-3</div>
+                        <div class="standard-description">Create a computational simulation to illustrate the relationships among the management of natural resources, the sustainability of human populations, and biodiversity.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students create the probability model, run the simulation, and analyze the relationships among natural resources (freshwater, soil fertility), population sustainability (food security, carrying capacity), and biodiversity (species count, ecosystem services). The "create" verb is satisfied by student authorship of the probability rules that drive the simulation's behavior.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS-ETS1-4</div>
+                        <div class="standard-description">Use a computer simulation to model the impact of proposed solutions to a complex real-world problem with numerous criteria and constraints on interactions within and between systems.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students use the simulation to test management solutions (conservation, development, restoration) against multiple criteria (water, food, biodiversity, ecosystem health) and constraints (2 actions per decade, irreversible aquifer depletion, invasive species persistence). The simulation reveals how solutions impact interactions both within systems (forest cover → water cycling) and between systems (biodiversity → food production via ecosystem services).</div>
+                    </div>
+
+                    <h3>Life Science</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS-LS2-7</div>
+                        <div class="standard-description">Design, evaluate, and refine a solution for reducing the impacts of human activities on the environment and biodiversity.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students design island management strategies, evaluate them through simulation outcomes, and refine through re-runs with modified approaches. The optional analog simulation extends this to designing an entirely new solution-modeling framework from scratch.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- MISSISSIPPI -->
+            <!-- ============================================================ -->
+            <div id="mississippi" class="standards-content">
+                <div class="standard-section">
+                    <h2>Mississippi College- and Career-Readiness Standards — Science</h2>
+
+                    <div class="alignment-note">
+                        Mississippi adopted science standards influenced by NGSS in 2018. The Island Ecosystem Challenge aligns with Mississippi's Biology and Earth/Space Science standards for ecology, human impacts, and engineering design, along with Math and ELA standards for probability and collaborative discussion.
+                    </div>
+
+                    <h3>Biology</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">BIO.DCI.LS2.7</div>
+                        <div class="standard-description">Design, evaluate, and refine a solution for reducing the impacts of human activities on the environment and biodiversity.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students design management strategies for the island ecosystem, evaluate their effectiveness through quantitative simulation data, and refine their approach across multiple decades and simulation runs. The six management actions each represent different approaches to reducing human impacts, each with explicit tradeoffs that students must weigh.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">BIO.DCI.LS2.2</div>
+                        <div class="standard-description">Use mathematical representations to support and revise explanations based on evidence about factors affecting biodiversity and populations in ecosystems of different scales.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students collect and analyze quantitative data (freshwater %, food security %, biodiversity %, ecosystem health %, species count) across 10 simulated decades. They use this mathematical evidence to support explanations of why their island thrived or collapsed, revising explanations when comparing results with other teams who used different probability models.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">BIO.DCI.LS4.5</div>
+                        <div class="standard-description">Evaluate evidence supporting claims that changes in environmental conditions may result in increases in the number of individuals of some species, the emergence of new species over time, and the extinction of other species.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students observe how environmental changes (invasive species arrival, habitat loss, storms) cause native species extinctions while invasive species populations increase. The simulation quantitatively tracks species loss (from 12 native species down to as few as 1). Analysis questions in Section K ask students to evaluate the chain of evidence connecting environmental changes to species outcomes.</div>
+                    </div>
+
+                    <h3>Earth and Space Science</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">ESS.DCI.ESS3.3</div>
+                        <div class="standard-description">Create a computational simulation to illustrate the relationships among the management of natural resources, the sustainability of human populations, and biodiversity.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students author the probability model (assigning ecological events to dice totals), creating the computational rules that drive the simulation. The simulation tracks natural resources (freshwater), human sustainability (population, food security), and biodiversity (species count, ecosystem health) as coupled, interacting variables. The optional analog simulation in Section N extends the "create" requirement to building a physical model from scratch.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">ESS.DCI.ESS3.4</div>
+                        <div class="standard-description">Evaluate or refine a technological solution that reduces impacts of human activities on natural systems.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students evaluate management actions (conservation reserves, invasive species control, water conservation, land restoration) as technological solutions that reduce impacts on the island ecosystem. Each action involves quantifiable tradeoffs visible on the dashboard. Students refine strategies based on decade-by-decade outcomes.</div>
+                    </div>
+
+                    <h3>Mathematics — Statistics and Probability</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">S-MD.6</div>
+                        <div class="standard-description">Use probabilities to make fair decisions.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students work with the two-dice probability distribution to design their ecological model, understanding that assigning events to dice total 7 (16.7%) versus dice total 2 (2.8%) has dramatically different consequences for their island. Post-simulation evaluation asks whether their probability assignments produced fair (realistic) ecological dynamics compared to real-world event frequencies.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">S-IC.6</div>
+                        <div class="standard-description">Evaluate reports based on data.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students evaluate their simulation results as a data-based "report" on their island's 100-year trajectory, considering the source (their probability model design), the methodology (which events were assigned to which probabilities), the conclusions (final island score and narrative), and whether the data supports valid inferences about ecological dynamics.</div>
+                    </div>
+
+                    <h3>ELA — Speaking and Listening</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SL.9-10.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners on grades 9–10 topics, texts, and issues, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Teams of 3–4 collaborate on probability model design, management strategy decisions, and post-simulation analysis. Every decade requires group discussion about priorities and tradeoffs. Cross-team comparisons require students to explain their reasoning to other teams and evaluate different approaches.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SL.9-10.1.a</div>
+                        <div class="standard-description">Come to discussions prepared, having read and researched material under study; explicitly draw on that preparation by referring to evidence from texts and other research on the topic.</div>
+                        <div class="lesson-mapping"><strong>Activity Alignment:</strong> Students draw on learning from Biology Chapters 8 (natural selection), 16 (population ecology), 17 (community ecology), and 18 (ecosystems) to inform their simulation decisions and analysis. Analysis questions explicitly ask students to reference specific chapter concepts by name.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- End content -->
+    </div><!-- End container -->
+
+    <script>
+        function showStandards(value) {
+            const allContent = document.querySelectorAll('.standards-content');
+            allContent.forEach(content => {
+                content.classList.remove('active');
+            });
+            if (value) {
+                const selectedContent = document.getElementById(value);
+                if (selectedContent) {
+                    selectedContent.classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
